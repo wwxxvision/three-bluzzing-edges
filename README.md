@@ -157,6 +157,8 @@ computeEdges          computeEdges      computeEdges
 
 ## Examples
 
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://wwxxvision.github.io/three-bluzzing-edges/)
+
 Check out the [basic benchmark demo](examples/basic/) to see the performance difference between native `EdgesGeometry` and the library's worker-based processing in a live 3D scene.
 
 ```bash
