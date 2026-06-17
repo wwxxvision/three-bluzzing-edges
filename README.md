@@ -155,12 +155,26 @@ computeEdges          computeEdges      computeEdges
 | `GeometryInput` | type | Input geometry descriptor for batch processing |
 | `EdgeGeometryResult` | type | Processed edge result with `LineSegments` |
 
+## Examples
+
+Check out the [basic benchmark demo](examples/basic/) to see the performance difference between native `EdgesGeometry` and the library's worker-based processing in a live 3D scene.
+
+```bash
+pnpm build
+pnpm examples
+```
+
+Opens at `http://localhost:5173` — switch between **Native** and **Library (Worker)** tabs to compare computation time and results.
+
+More examples in the [`examples/`](examples/) directory.
+
 ## Scripts
 
 | Command | Description |
 |---|---|
 | `pnpm build` | Build library (ESM + CJS) and worker bundle |
 | `pnpm dev` | Watch-mode rebuild of the library |
+| `pnpm examples` | Launch the benchmark demo |
 | `pnpm test` | Run tests (vitest) |
 | `pnpm lint` | ESLint check |
 | `pnpm format` | Prettier auto-format source files |

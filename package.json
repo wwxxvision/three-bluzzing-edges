@@ -21,6 +21,7 @@
     "dev": "vite build --watch",
     "build": "vite build && vite build --config vite.worker.config.ts",
     "preview": "vite preview",
+    "examples": "vite --config examples/basic/vite.config.js",
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,json}\"",

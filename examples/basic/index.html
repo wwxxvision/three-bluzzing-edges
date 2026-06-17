@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>three-bluzzing-edges — Benchmark Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <nav id="tabs">
+        <button class="tab active" data-tab="native">Native</button>
+        <button class="tab" data-tab="library">Library (Worker)</button>
+      </nav>
+
+      <div id="viewport"></div>
+
+      <div id="benchmark">
+        <div class="metric">
+          <span class="metric-label">Method</span>
+          <span class="metric-value" id="method-name">Native</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Computation</span>
+          <span class="metric-value" id="computation-time">—</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Vertices</span>
+          <span class="metric-value" id="vertex-count">—</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Triangles</span>
+          <span class="metric-value" id="tri-count">—</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
