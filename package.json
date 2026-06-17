@@ -1,8 +1,8 @@
 {
-  "name": "three-js-module",
+  "name": "three-bluzzing-edges",
   "private": false,
   "version": "0.1.0",
-  "description": "High-performance edge geometry processing with shared memory and web workers for Three.js",
+  "description": "Blazing-fast edge geometry processing with shared memory and web workers for Three.js",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -36,7 +36,9 @@
     "web-worker",
     "shared-memory",
     "geometry",
-    "webgl"
+    "webgl",
+    "edges",
+    "bluzzing"
   ],
   "license": "MIT",
   "dependencies": {
