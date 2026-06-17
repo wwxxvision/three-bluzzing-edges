@@ -2,15 +2,17 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { processGeometryEdges } from "three-bluzzing-edges";
 
-const BENCHMARK_RUNS = 5;
-const TORUS_SEGMENTS = 128;
-const TORUS_TUBE_SEGMENTS = 64;
+const BENCHMARK_RUNS = 2;
+const TORUS_SEGMENTS = 1024;
+const TORUS_TUBE_SEGMENTS = 512;
 
 const geometry = new THREE.TorusKnotGeometry(
   2,
   0.6,
   TORUS_SEGMENTS,
   TORUS_TUBE_SEGMENTS,
+  5,
+  3,
 );
 const triCount = geometry.index
   ? geometry.index.count / 3
@@ -47,7 +49,7 @@ const dirLight = new THREE.DirectionalLight(0xffffff, 1);
 dirLight.position.set(5, 10, 7);
 scene.add(dirLight);
 
-let currentTab = "native";
+let currentTab = "";
 let currentLineSegments = null;
 
 const meshMaterial = new THREE.MeshStandardMaterial({
@@ -98,9 +100,7 @@ async function runBenchmark(method) {
   return { avgTime, vertCount, lineSegments: lastResult };
 }
 
-function updateBenchmarkUI(method, avgTime, vertCount) {
-  document.getElementById("method-name").textContent =
-    method === "native" ? "Native" : "Library (Worker)";
+function updateBenchmarkUI(avgTime, vertCount) {
   document.getElementById("computation-time").textContent = formatTime(avgTime);
   document.getElementById("vertex-count").textContent = formatNumber(vertCount);
   document.getElementById("tri-count").textContent = formatNumber(triCount);
@@ -126,14 +126,14 @@ async function switchTab(tab) {
 
   currentLineSegments = lineSegments;
   scene.add(currentLineSegments);
-  updateBenchmarkUI(tab, avgTime, vertCount);
+  updateBenchmarkUI(avgTime, vertCount);
 }
 
 document.querySelectorAll(".tab").forEach((btn) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-switchTab("native");
+switchTab("library");
 
 function animate() {
   requestAnimationFrame(animate);

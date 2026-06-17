@@ -32,6 +32,14 @@ export interface EdgeGeometryResult {
   edgeData: EdgeData[]
 }
 
+function convertIndexBuffer(array: ArrayBufferView): ArrayBuffer {
+  if (array instanceof Uint16Array) {
+    return new Uint32Array(array).buffer as ArrayBuffer;
+  }
+
+  return (array as Uint32Array).buffer as ArrayBuffer;
+}
+
 function resolveWorkerUrl(): string {
   return new URL(WORKER_FILENAME, import.meta.url).href;
 }
@@ -81,7 +89,7 @@ export async function processGeometryEdges(
 
     indexBuffers.set(
       uuid,
-      indexAttr ? (indexAttr.array.buffer as ArrayBuffer) : null,
+      indexAttr ? convertIndexBuffer(indexAttr.array) : null,
     );
   }
 

@@ -1,6 +1,7 @@
 {
   "name": "three-bluzzing-edges",
   "private": false,
+  "author": "f256f128f64",
   "version": "0.1.0",
   "packageManager": "pnpm@11.1.3",
   "description": "Blazing-fast edge geometry processing with shared memory and web workers for Three.js",

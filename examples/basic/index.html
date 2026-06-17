@@ -3,23 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>three-bluzzing-edges — Benchmark Demo</title>
+    <title>Demo</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="app">
       <nav id="tabs">
-        <button class="tab active" data-tab="native">Native</button>
-        <button class="tab" data-tab="library">Library (Worker)</button>
+<button class="tab" data-tab="native">Default</button>
+<button class="tab active" data-tab="library">Make it blazzing fast</button>
       </nav>
 
       <div id="viewport"></div>
 
       <div id="benchmark">
-        <div class="metric">
-          <span class="metric-label">Method</span>
-          <span class="metric-value" id="method-name">Native</span>
-        </div>
         <div class="metric">
           <span class="metric-label">Computation</span>
           <span class="metric-value" id="computation-time">—</span>
