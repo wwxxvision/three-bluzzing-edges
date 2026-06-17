@@ -25,11 +25,16 @@
     "format": "prettier --write \"src/**/*.{ts,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,json}\"",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "release": "standard-version",
+    "release:minor": "standard-version --release-as minor",
+    "release:major": "standard-version --release-as major",
+    "release:patch": "standard-version --release-as patch",
+    "postrelease": "git push --follow-tags origin main"
   },
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/wwxxvision/three-bluzzing-edges.git"
   },
   "keywords": [
     "three.js",
@@ -51,6 +56,7 @@
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.6.0",
     "prettier": "^3.8.3",
+    "standard-version": "^9.5.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",

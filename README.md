@@ -173,7 +173,7 @@ We welcome contributions. Here's how to get started.
 ### Setup
 
 ```bash
-git clone https://github.com/<your-org>/three-bluzzing-edges
+git clone https://github.com/wwxxvision/three-bluzzing-edges
 cd three-bluzzing-edges
 pnpm install
 ```
@@ -228,6 +228,33 @@ pnpm build
 ```
 
 This runs both the library build and the separate worker Vite build.
+
+## Release Process
+
+This project uses [Conventional Commits](https://www.conventionalcommits.org/) and [standard-version](https://github.com/conventional-changelog/standard-version) for versioning and changelog generation.
+
+### Creating a release
+
+```bash
+# Bump version, update CHANGELOG.md, create git tag
+pnpm run release
+
+# Or specify the bump explicitly:
+pnpm run release:patch   # 0.1.0 → 0.1.1
+pnpm run release:minor   # 0.1.0 → 0.2.0
+pnpm run release:major   # 0.1.0 → 1.0.0
+```
+
+After running, `postrelease` pushes the commit and tags to GitHub automatically.
+
+### How publishing works
+
+1. A PR is merged into `main`
+2. GitHub Actions runs the **Publish to npm** workflow
+3. The workflow: installs → lints → builds → tests → publishes to npm
+4. Publishing requires the `NPM_TOKEN` secret to be set in the GitHub repository
+
+> **Note:** Run `pnpm run release` **before** merging to main. The workflow publishes whatever version is in `package.json`.
 
 ## License
 
